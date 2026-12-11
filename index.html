@@ -689,3 +689,80 @@ function renderRoutine(){
   });
   var c=routineDoneCount();
   $("routineCount").textContent=c+" of 10 done";
+  $("stRoutine").textContent=c+" of 10";
+  $("routinePct").textContent=Math.round(c/10*100)+"%";
+  $("routineArc").setAttribute("stroke-dashoffset",(389.5*(1-c/10)).toFixed(1));
+  var nextI=-1;
+  for(var i=0;i<ROUTINE.length;i++){ if(!state.routine.done["s"+i]){ nextI=i; break; } }
+  $("routineNext").textContent = nextI===-1 ? "All ten steps done — a steady day. Well done." : "Next: "+ROUTINE[nextI].h+" — "+ROUTINE[nextI].t;
+}
+/* ============ render: remedies ============ */
+var remedyFilter="all", remedyQuery="";
+function renderRemedies(){
+  var grid=$("remedyGrid"); var html="", shown=0;
+  REMEDIES.forEach(function(r){
+    if(remedyFilter==="starred" && state.starred.indexOf(r.id)===-1) return;
+    if(remedyFilter!=="all" && remedyFilter!=="starred" && r.d.indexOf(remedyFilter)===-1) return;
+    if(remedyQuery){
+      var hay=(r.name+" "+r.helps+" "+r.d.join(" ")).toLowerCase();
+      if(hay.indexOf(remedyQuery)===-1) return;
+    }
+    shown++;
+    var star = state.starred.indexOf(r.id)!==-1 ? ' <span class="starred-mark" style="color:#B07D3C;font-size:11px;font-weight:700;letter-spacing:.08em">STARRED</span>' : '';
+    html+='<article class="card remedy" data-id="'+r.id+'" tabindex="0"><p class="eyebrow">Remedy</p><h3>'+esc(r.name)+star+'</h3><p>'+esc(r.helps)+'</p><div class="tags">'
+      + r.d.map(function(d){ return '<span class="tag '+d.toLowerCase()+'">'+d+'</span>'; }).join("") +'</div></article>';
+  });
+  grid.innerHTML=html;
+  $("remedyEmpty").style.display = shown===0 ? "block" : "none";
+  grid.querySelectorAll(".remedy").forEach(function(card){
+    function open(){ openRemedy(card.getAttribute("data-id")); }
+    card.addEventListener("click",open);
+    card.addEventListener("keydown",function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); open(); } });
+  });
+}
+var currentRemedy=null;
+function openRemedy(id){
+  var r=REMEDIES.find(function(x){ return x.id===id; });
+  if(!r) return;
+  currentRemedy=r;
+  $("modalTitle").textContent=r.name;
+  $("modalHelps").textContent="Good for: "+r.helps+".";
+  $("modalTags").innerHTML=r.d.map(function(d){ return '<span class="tag '+d.toLowerCase()+'">'+d+'</span>'; }).join("");
+  $("modalSteps").innerHTML=r.steps.map(function(s){ return '<li>'+esc(s)+'</li>'; }).join("");
+  $("modalCaution").textContent="Caution: "+r.caution;
+  updateStarBtn();
+  $("modalBack").classList.add("open");
+}
+function updateStarBtn(){
+  var on = currentRemedy && state.starred.indexOf(currentRemedy.id)!==-1;
+  $("modalStar").textContent = on ? "Starred — tap to unstar" : "Star this remedy";
+}
+function closeModal(){ $("modalBack").classList.remove("open"); }
+/* ============ render: sleep ============ */
+function sleepAvg(){
+  if(!state.sleep.length) return 0;
+  var sum=state.sleep.reduce(function(a,e){ return a+e.hours; },0);
+  return sum/state.sleep.length;
+}
+function sleepGood(){
+  return state.sleep.filter(function(e){ return e.dig===3; }).length;
+}
+function fmtDate(iso){
+  var d=new Date(iso+"T00:00:00");
+  return ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][d.getDay()]+", "+d.getDate()+" "+["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][d.getMonth()];
+}
+function renderSleep(){
+  var avg=sleepAvg();
+  $("sleepAvg").textContent = state.sleep.length? avg.toFixed(1)+" h" : "—";
+  $("stSleep").textContent = state.sleep.length? avg.toFixed(1)+" h" : "—";
+  $("sleepChip").textContent = sleepGood()+" of "+state.sleep.length+" mornings felt light";
+  var list=$("sleepList"); var html="";
+  state.sleep.slice().reverse().forEach(function(e){
+    var w=Math.min(100, e.hours/9*100);
+    var dot = e.dig===3 ? "#4A7A3A" : e.dig===2 ? "#D9A441" : "#C05B2E";
+    var lbl = e.dig===3 ? "Light" : e.dig===2 ? "Okay" : "Heavy";
+    html+='<div class="day-row"><span class="d">'+fmtDate(e.date)+'</span><span class="bars"><i style="width:'+w.toFixed(0)+'%"></i></span><b>'+e.hours+' h</b><span class="dig-dot" style="background:'+dot+'"></span><span>'+lbl+'</span></div>';
+  });
+  list.innerHTML=html;
+  var avgTxt = state.sleep.length? avg.toFixed(1) : "—";
+  var good=sleepGood(), n=state.sleep.length;
