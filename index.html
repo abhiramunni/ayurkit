@@ -766,3 +766,71 @@ function renderSleep(){
   list.innerHTML=html;
   var avgTxt = state.sleep.length? avg.toFixed(1) : "—";
   var good=sleepGood(), n=state.sleep.length;
+  $("sleepVerdict").textContent = n===0
+    ? "No mornings logged yet. Save your first morning below and the verdict will appear here."
+    : avg>=7 && good>=Math.ceil(n*0.6)
+      ? n+" nights at "+avgTxt+" hours is close to target, and digestion felt light on "+good+" of "+n+" mornings — a good sign. Keep dinner early and warm."
+      : avg<7
+        ? n+" nights at "+avgTxt+" hours is under the 7–8 hour target. An earlier lights-out would help more than anything else in this app."
+        : "Digestion felt light on only "+good+" of "+n+" mornings. Try an earlier, warmer dinner and a glass of warm water first thing.";
+  drawSleepChart();
+}
+function drawSleepChart(){
+  var c=$("sleepChart"); if(!c) return;
+  var ctx=c.getContext("2d"); if(!ctx) return;
+  var W=c.width, H=c.height;
+  ctx.clearRect(0,0,W,H);
+  var data=state.sleep.slice(-6);
+  if(!data.length){ ctx.fillStyle="#8A7360"; ctx.font="14px Inter"; ctx.fillText("No sleep logged yet.", 16, 30); return; }
+  var maxH=9, padL=8, padB=22, padT=14, plotW=W-padL*2, plotH=H-padT-padB;
+  var yTarget=padT+plotH-(7.5/maxH)*plotH;
+  ctx.strokeStyle="#C05B2E"; ctx.setLineDash([5,5]); ctx.beginPath(); ctx.moveTo(padL,yTarget); ctx.lineTo(W-padL,yTarget); ctx.stroke(); ctx.setLineDash([]);
+  ctx.fillStyle="#C05B2E"; ctx.font="11px Inter"; ctx.fillText("7.5 h target", padL, yTarget-5);
+  var bw=plotW/data.length;
+  data.forEach(function(e,i){
+    var h=(e.hours/maxH)*plotH;
+    var x=padL+i*bw+bw*0.22, w=bw*0.56, y=padT+plotH-h;
+    ctx.fillStyle="#D9A441"; ctx.fillRect(x,y,w,h);
+    ctx.fillStyle="#241812"; ctx.font="bold 12px Inter"; ctx.textAlign="center";
+    ctx.fillText(e.hours+"h", x+w/2, y-5);
+    ctx.fillStyle="#8A7360"; ctx.font="11px Inter";
+    ctx.fillText(fmtDate(e.date).split(", ")[0], x+w/2, H-6);
+    ctx.textAlign="left";
+  });
+}
+/* ============ render: guides ============ */
+function renderGuides(){
+  $("guideGrid").innerHTML=GUIDES.map(function(g,i){
+    return '<article class="card guide"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 3l2.2 5.4L20 9.2l-4.2 3.8 1.2 5.8L12 15.7 7 18.8l1.2-5.8L4 9.2l5.8-.8L12 3z" fill="#B07D3C"/></svg></div><h3>'+esc(g.t)+'</h3><p>'+esc(g.p)+'</p><span class="more">'+esc(g.m)+'</span></article>';
+  }).join("");
+}
+/* ============ summary / settings ============ */
+function buildSummary(){
+  var s=quizScores(), dom=dominant(), n=quizAnswered();
+  var lines=["AyurKit — my summary, "+fmtDate(todayISO()),
+    "Dosha: "+(n? dom+" (Vata "+Math.round(s.Vata/Math.max(n,1)*100)+"%, Pitta "+Math.round(s.Pitta/Math.max(n,1)*100)+"%, Kapha "+Math.round(s.Kapha/Math.max(n,1)*100)+"%)" : "quiz not taken yet"),
+    "Routine today: "+routineDoneCount()+" of 10 steps done",
+    "Sleep: "+(state.sleep.length? sleepAvg().toFixed(1)+" h average over "+state.sleep.length+" nights" : "not logged yet"),
+    "Digestion: light on "+sleepGood()+" of "+state.sleep.length+" mornings",
+    "Starred remedies: "+(state.starred.length? state.starred.map(function(id){ var r=REMEDIES.find(function(x){return x.id===id;}); return r?r.name:id; }).join(", ") : "none")];
+  return lines.join("\n");
+}
+function copyText(txt){
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(function(){ toast("Summary copied"); }, function(){ toast("Copy blocked — select and copy manually"); });
+  } else { toast("Copy not available in this browser"); }
+}
+/* ============ intro + coach ============ */
+var introDone=false;
+function hideIntro(){ if(introDone) return; introDone=true; $("intro").classList.add("hide"); setTimeout(function(){ $("intro").style.display="none"; }, 650); }
+function runIntro(){
+  var bar=$("introBar"), start=null, dur = state.seen ? 1000 : 4000;
+  function tick(ts){
+    if(!start) start=ts;
+    var p=Math.min(1,(ts-start)/dur);
+    bar.style.width=(p*100)+"%";
+    if(p<1 && !introDone) requestAnimationFrame(tick); else hideIntro();
+  }
+  requestAnimationFrame(tick);
+  if(!state.seen){ state.seen=true; save(); setTimeout(showCoach, dur+700); }
+  else { setTimeout(function(){ if(!introDone) hideIntro(); }, dur+200); }
