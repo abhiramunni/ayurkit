@@ -99,3 +99,55 @@ nav.chips a:hover{border-color:var(--bronze);color:var(--bronze)}
 .progress{height:8px;background:#EFE6D2;border-radius:99px;overflow:hidden;margin:14px 0 6px}
 .progress i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--terra));border-radius:99px;transition:width .4s}
 .dosha-bar{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:13px}
+.dosha-bar .lbl{width:44px;font-weight:700}
+.dosha-bar .track{flex:1;height:10px;background:#EFE6D2;border-radius:99px;overflow:hidden}
+.dosha-bar .track i{display:block;height:100%;border-radius:99px}
+.dosha-bar .val{width:34px;text-align:right;font-weight:700}
+/* ---------- wheel ---------- */
+.wheel-grid{display:grid;grid-template-columns:360px 1fr;gap:18px;align-items:stretch}
+.wheel-card{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:26px;text-align:center}
+.wheel-card svg{width:260px;height:260px;max-width:100%}
+.wheel-center{font-family:Fraunces,serif}
+.food-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.food{padding:18px}
+.food h3{font-size:18px;display:flex;align-items:center;gap:8px}
+.food h3 .dot{width:12px;height:12px;border-radius:50%;display:inline-block}
+.food h4{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:12px 0 6px}
+.food ul{list-style:none}
+.food li{font-size:13.5px;padding:5px 0 5px 20px;position:relative;border-bottom:1px dashed var(--line)}
+.food li:last-child{border-bottom:0}
+.food li::before{content:"";position:absolute;left:2px;top:12px;width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.food li.no::before{background:#D8C9B4}
+/* ---------- routine timeline ---------- */
+.routine-wrap{display:grid;grid-template-columns:300px 1fr;gap:18px;align-items:start}
+.routine-side{padding:24px;position:sticky;top:86px;text-align:center}
+.ring{width:150px;height:150px;margin:10px auto 4px;position:relative}
+.ring svg{transform:rotate(-90deg)}
+.ring .num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .num b{font-family:Fraunces,serif;font-size:34px;line-height:1}
+.timeline{position:relative;padding:8px 8px 8px 26px}
+.timeline::before{content:"";position:absolute;left:114px;top:16px;bottom:16px;width:2px;background:var(--line)}
+.step{display:flex;gap:16px;padding:14px 6px;position:relative;align-items:flex-start}
+.step .time{width:58px;flex:none;text-align:right;font-size:12px;font-weight:700;color:var(--muted);padding-top:3px}
+.step .node{width:16px;height:16px;border-radius:50%;background:#fff;border:2.5px solid var(--bronze);flex:none;margin-top:4px;position:relative;z-index:1}
+.step.done .node{background:var(--bronze)}
+.step .body{flex:1}
+.step .body h3{font-size:17px}
+.step .body p{font-size:13.5px;color:var(--ink2)}
+.step .tick{flex:none;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line);background:#fff;font-size:16px;color:var(--bronze);display:flex;align-items:center;justify-content:center}
+.step.done .tick{background:var(--bronze);color:#fff;border-color:var(--bronze)}
+.step.now .body h3::after{content:"NOW";font-family:Inter,sans-serif;font-size:10px;font-weight:700;letter-spacing:.12em;color:#fff;background:var(--terra);border-radius:99px;padding:2px 8px;margin-left:8px;vertical-align:2px}
+/* ---------- remedies ---------- */
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.tools input[type=search]{flex:1;min-width:220px;padding:12px 16px;border:1.5px solid var(--line);border-radius:999px;font-size:14px;font-family:inherit;background:#fff;outline:none}
+.tools input[type=search]:focus{border-color:var(--bronze)}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 15px;font-size:13px;font-weight:600}
+.chip.on{background:var(--ink);color:#F7F3EC;border-color:var(--ink)}
+.remedy-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.remedy{padding:20px;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.remedy:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(36,24,18,.13)}
+.remedy h3{font-size:18px;margin:8px 0 4px}
+.remedy p{font-size:13.5px;color:var(--ink2)}
+.remedy .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.tag{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:99px;background:#F1E7D2;color:#6B4E1F}
+.tag.pitta{background:#F6DFD2;color:#8A3A1C}.tag.kapha{background:#E7E2D2;color:#5C5238}
