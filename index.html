@@ -533,3 +533,87 @@ var GUIDES = [
   {t:"Why warm water, always", p:"Cold water is said to dampen agni; warm water keeps it going. It is the simplest habit in the whole system — one glass, first thing, every morning.", m:"Plain warm water is enough. Lemon, honey and ginger are extras, not requirements."},
   {t:"Abhyanga in 10 minutes", p:"Warm oil, head to toe, before your shower. It is the single most-recommended daily practice in the classical texts — for dry skin, stiff joints and restless sleep.", m:"Sesame oil for most people, coconut oil if you run hot. Warm the bottle in a bowl of hot water, never in a microwave."},
   {t:"Eating with the seasons", p:"December is Hemanta, early winter: digestion is strong and the air is cold and dry. Warm, oily, cooked food suits it; raw salads and cold drinks do not.", m:"In summer the advice flips — cooling food, lighter meals. The app's season card changes with the month."},
+  {t:"When to see a doctor", p:"Home remedies are for everyday niggles. See a doctor for anything that persists, gets worse, or comes with fever, chest pain, breathlessness or unexplained weight loss.", m:"This app is wellness information, not medical advice. A qualified practitioner is the right call for real illness."}
+];
+var SLEEP_SEED = [
+  {date:"2026-12-05", hours:7.5, dig:3},
+  {date:"2026-12-06", hours:6.5, dig:2},
+  {date:"2026-12-07", hours:8, dig:3},
+  {date:"2026-12-08", hours:7, dig:3},
+  {date:"2026-12-09", hours:6, dig:2},
+  {date:"2026-12-10", hours:7.5, dig:3}
+];
+var KEY = "ayurkit_v1";
+function todayISO(){ var d = new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+function defaultState(){
+  return { seen:false, samples:true, quiz:{answers:[0,1,0,2,0,1,0,2,0], done:true},
+    routine:{date:todayISO(), done:{s0:true,s1:true,s2:true,s6:true}},
+    sleep:SLEEP_SEED.slice(), starred:[], draftHours:7.5, draftDig:3 };
+}
+var state;
+try{ state = JSON.parse(localStorage.getItem(KEY)) || defaultState(); }catch(e){ state = defaultState(); }
+if(!state.quiz) state = defaultState();
+if(state.routine && state.routine.date !== todayISO()){ state.routine = {date:todayISO(), done:{}}; }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+save();
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function toast(msg){ var t=$("toast"); t.textContent=msg; t.classList.add("show"); setTimeout(function(){ t.classList.remove("show"); }, 2400); }
+function scrollToEl(el){ try{ if(el && typeof el.scrollIntoView==="function"){ el.scrollIntoView({behavior:"smooth"}); } }catch(e){} }
+function quizScores(){
+  var s={Vata:0,Pitta:0,Kapha:0};
+  state.quiz.answers.forEach(function(a,i){ if(a==null) return; s[QUIZ[i].o[a][1]]++; });
+  return s;
+}
+function quizAnswered(){ return state.quiz.answers.filter(function(a){ return a!=null; }).length; }
+function dominant(){
+  var s=quizScores(), best="Vata";
+  ["Pitta","Kapha"].forEach(function(d){ if(s[d]>s[best]) best=d; });
+  return best;
+}
+/* ============ render: quiz ============ */
+function renderQuiz(){
+  var box=$("quizBox"); var html="";
+  QUIZ.forEach(function(item,i){
+    html+='<div class="quiz-q" data-q="'+i+'"><h3><i>Question '+(i+1)+' of 9</i>'+esc(item.q)+'</h3><div class="opts">';
+    item.o.forEach(function(opt,j){
+      var sel = state.quiz.answers[i]===j ? ' sel' : '';
+      html+='<button class="opt'+sel+'" data-q="'+i+'" data-o="'+j+'">'+esc(opt[0])+'</button>';
+    });
+    html+='</div></div>';
+  });
+  box.innerHTML=html;
+  box.querySelectorAll(".opt").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var q=+btn.getAttribute("data-q"), o=+btn.getAttribute("data-o");
+      state.quiz.answers[q]=o; state.quiz.done = quizAnswered()===9; save();
+      renderQuiz(); renderQuizSide(); renderWheel(); renderFood();
+    });
+  });
+  var n=quizAnswered();
+  $("quizCount").textContent=n+" of 9 answered";
+}
+function renderQuizSide(){
+  var n=quizAnswered();
+  $("quizAnswered").textContent=n;
+  $("quizBar").style.width=(n/9*100)+"%";
+  var s=quizScores(), dom=dominant();
+  var total=n||1;
+  var pct=Math.round(s[dom]/total*100);
+  if(n===0){
+    $("quizDominant").textContent="Not taken yet";
+    $("quizDesc").textContent="Answer the nine questions on the left and your dosha will appear here.";
+    $("quizTop").textContent="—";
+    $("stQuiz").textContent="Not yet known";
+    $("quizFavBtn").textContent="See the food guide";
+  } else {
+    $("quizDominant").textContent=dom+" — "+DOSHAS[dom].tagline;
+    $("quizDesc").textContent=DOSHAS[dom].desc;
+    $("quizTop").textContent=dom+" "+pct+"%";
+    $("stQuiz").textContent=dom+" · "+pct+"%";
+    $("quizFavBtn").textContent="See what suits "+dom;
+  }
+  var bars="";
+  ["Vata","Pitta","Kapha"].forEach(function(d){
+    var p = n? Math.round(s[d]/n*100) : 0;
+    bars+='<div class="dosha-bar"><span class="lbl">'+d+'</span><div class="track"><i style="width:'+p+'%;background:'+DOSHAS[d].color+'"></i></div><span class="val">'+p+'%</span></div>';
