@@ -282,3 +282,70 @@ footer.site .disc{font-size:12px;color:var(--muted);margin-top:12px;border-top:1
       </div>
       <span class="pill">11th World Ayurveda Congress · Bhubaneswar · this week</span>
     </div>
+</section>
+
+  <section id="quiz" class="reveal" aria-label="Dosha quiz">
+    <div class="sec-head">
+      <div><p class="eyebrow">Step 1 · Know yourself</p><h2>Find your dosha</h2>
+      <p class="helper">Nine quick questions about your body and habits. Ayurveda reads you as a mix of three energies — Vata (air), Pitta (fire) and Kapha (earth). There is no wrong answer; pick the one that feels most like you, most of the time.</p></div>
+      <span class="pill" id="quizCount">0 of 9 answered</span>
+    </div>
+    <div class="quiz-grid">
+      <div class="card" id="quizBox"></div>
+      <aside class="card quiz-side" aria-label="Your result">
+        <p class="eyebrow">Your result</p>
+        <div class="big" id="quizDominant">Vata — the quick one</div>
+        <p class="helper" id="quizDesc">Light, quick and creative. When Vata is out of balance: worry, dry skin, restless sleep and gas. Warmth, oil and routine bring it back.</p>
+        <div class="progress" aria-hidden="true"><i id="quizBar" style="width:100%"></i></div>
+        <p class="helper"><span id="quizAnswered">9</span> of 9 answered · <span id="quizTop">Vata 56%</span></p>
+        <div id="doshaBars"></div>
+        <div style="display:flex;gap:10px;margin-top:18px;flex-wrap:wrap">
+          <button class="btn sm" id="quizRetake">Retake the quiz</button>
+          <button class="btn ghost sm" id="quizFavBtn">See what suits Vata</button>
+        </div>
+        <p class="helper" style="margin-top:12px">Your answers stay on this device. Retaking replaces your old result.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section id="balance" class="reveal" aria-label="Dosha balance and food">
+    <div class="sec-head">
+      <div><p class="eyebrow">Step 2 · Eat for your dosha</p><h2>Your balance, on one plate</h2>
+      <p class="helper">The wheel shows your mix from the quiz. The food cards below are the classic guidance for each dosha — favour the first list, go easy on the second.</p></div>
+    </div>
+    <div class="wheel-grid">
+      <div class="card wheel-card">
+        <svg id="wheelSvg" viewBox="0 0 260 260" role="img" aria-label="Dosha balance wheel"></svg>
+        <p class="helper" id="wheelNote" style="margin-top:10px">Vata leads your mix at 56%. A little extra warmth and oil keeps it steady.</p>
+      </div>
+      <div class="food-grid" id="foodGrid"></div>
+    </div>
+  </section>
+
+  <section id="routine" class="reveal" aria-label="Today's routine">
+    <div class="sec-head">
+      <div><p class="eyebrow">Step 3 · Dinacharya — the daily routine</p><h2>Today, from sunrise to sleep</h2>
+      <p class="helper">Ten small steps, in order, from 5:30 in the morning to lights-out at 10. Tap a step when you do it — the ring fills up. A perfect day is not the goal; a steadier one is.</p></div>
+      <span class="pill" id="routineCount">4 of 10 done</span>
+    </div>
+    <div class="routine-wrap">
+      <aside class="card routine-side">
+        <p class="eyebrow">Today's progress</p>
+        <div class="ring">
+          <svg width="150" height="150" viewBox="0 0 150 150" aria-hidden="true">
+            <circle cx="75" cy="75" r="62" fill="none" stroke="#EFE6D2" stroke-width="11"/>
+            <circle id="routineArc" cx="75" cy="75" r="62" fill="none" stroke="#C05B2E" stroke-width="11" stroke-linecap="round" stroke-dasharray="389.5" stroke-dashoffset="233.7"/>
+          </svg>
+          <div class="num"><b id="routinePct">40%</b><span class="helper">of today done</span></div>
+        </div>
+        <p class="helper" id="routineNext" style="margin-top:8px">Next: Oil pulling — 6:20 AM</p>
+        <button class="btn gold sm" id="resetRoutineBtn" style="margin-top:14px">Start today fresh</button>
+        <p class="helper" style="margin-top:10px">The routine resets itself every morning. Yesterday's ticks never carry over.</p>
+      </aside>
+      <div class="card"><div class="timeline" id="routineList"></div></div>
+    </div>
+  </section>
+
+  <section id="remedies" class="reveal" aria-label="Home remedies">
+    <div class="sec-head">
+      <div><p class="eyebrow">The kitchen shelf</p><h2>Twelve remedies, already in your kitchen</h2>
