@@ -899,3 +899,53 @@ function init(){
   });
   document.addEventListener("keydown",function(e){ if(e.key==="Escape") closeModal(); });
   $("sleepMinus").addEventListener("click",function(){ state.draftHours=Math.max(3, Math.round((state.draftHours-0.5)*10)/10); $("sleepHours").textContent=state.draftHours+" h"; });
+  $("sleepPlus").addEventListener("click",function(){ state.draftHours=Math.min(12, Math.round((state.draftHours+0.5)*10)/10); $("sleepHours").textContent=state.draftHours+" h"; });
+  document.querySelectorAll(".dig-btns button").forEach(function(b){
+    b.addEventListener("click",function(){
+      document.querySelectorAll(".dig-btns button").forEach(function(x){ x.classList.remove("sel"); });
+      b.classList.add("sel"); state.draftDig=+b.getAttribute("data-dig");
+    });
+  });
+  $("sleepSave").addEventListener("click",function(){
+    var iso=todayISO();
+    var ex=state.sleep.find(function(e){ return e.date===iso; });
+    if(ex){ ex.hours=state.draftHours; ex.dig=state.draftDig; toast("Today's morning updated"); }
+    else { state.sleep.push({date:iso, hours:state.draftHours, dig:state.draftDig}); toast("Morning saved"); }
+    save(); renderSleep();
+  });
+  $("copySummary").addEventListener("click",function(){ copyText(buildSummary()); });
+  $("removeSamples").addEventListener("click",function(){
+    if(!state.samples){ toast("Sample data already removed"); return; }
+    state.samples=false;
+    state.sleep=state.sleep.filter(function(e){ return e.date===todayISO(); });
+    state.quiz.answers=[null,null,null,null,null,null,null,null,null]; state.quiz.done=false;
+    state.routine.done={};
+    save(); renderQuiz(); renderQuizSide(); renderWheel(); renderFood(); renderRoutine(); renderSleep();
+    toast("Sample data removed — your own entries stay");
+  });
+  $("eraseAll").addEventListener("click",function(){
+    if(!$("eraseAll").getAttribute("data-arm")){
+      $("eraseAll").setAttribute("data-arm","1"); $("eraseAll").textContent="Tap again to erase";
+      setTimeout(function(){ $("eraseAll").removeAttribute("data-arm"); $("eraseAll").textContent="Erase everything"; }, 3000);
+      return;
+    }
+    try{ localStorage.removeItem(KEY); }catch(e){}
+    state=defaultState(); state.seen=true; state.samples=false;
+    state.quiz.answers=[null,null,null,null,null,null,null,null,null]; state.quiz.done=false;
+    state.routine.done={}; state.sleep=[];
+    save(); renderQuiz(); renderQuizSide(); renderWheel(); renderFood(); renderRoutine(); renderRemedies(); renderSleep();
+    $("eraseAll").removeAttribute("data-arm"); $("eraseAll").textContent="Erase everything";
+    toast("Everything erased — a fresh start");
+  });
+  $("intro").addEventListener("click",hideIntro);
+  $("intro").addEventListener("keydown",function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); hideIntro(); } });
+  $("coachNext").addEventListener("click",function(){
+    if(coachI<2){ coachI++; renderCoach(); } else closeCoach();
+  });
+  $("coachSkip").addEventListener("click",closeCoach);
+  window.addEventListener("error",function(e){ /* keep the page alive on unexpected errors */ });
+}
+if(document.readyState==="loading"){ document.addEventListener("DOMContentLoaded",init); } else { init(); }
+</script>
+</body>
+</html>
