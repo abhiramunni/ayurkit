@@ -349,3 +349,71 @@ footer.site .disc{font-size:12px;color:var(--muted);margin-top:12px;border-top:1
   <section id="remedies" class="reveal" aria-label="Home remedies">
     <div class="sec-head">
       <div><p class="eyebrow">The kitchen shelf</p><h2>Twelve remedies, already in your kitchen</h2>
+<p class="helper">Simple, classic home remedies with exact measures. Tap any card for the method and the caution. These are for everyday niggles — not a substitute for a doctor.</p></div>
+      <span class="pill">12 remedies</span>
+    </div>
+    <div class="tools">
+      <input type="search" id="remedySearch" placeholder="Search a remedy or a problem — try “sleep”, “gas”, “cold”…” aria-label="Search remedies">
+      <button class="chip on" data-filter="all">All</button>
+      <button class="chip" data-filter="Vata">Vata</button>
+      <button class="chip" data-filter="Pitta">Pitta</button>
+      <button class="chip" data-filter="Kapha">Kapha</button>
+      <button class="chip" data-filter="starred">Starred</button>
+    </div>
+    <div class="remedy-grid" id="remedyGrid"></div>
+    <p class="helper" id="remedyEmpty" style="display:none;margin-top:12px">Nothing matches that search. Try “sleep”, “digestion” or “cold”.</p>
+  </section>
+
+  <section id="sleep" class="reveal" aria-label="Sleep and digestion">
+    <div class="sec-head">
+      <div><p class="eyebrow">The morning check-in</p><h2>Sleep and digestion, in two taps</h2>
+      <p class="helper">Log last night's sleep and how your stomach feels this morning. Ayurveda watches digestion first — if it is steady for a week, everything else follows.</p></div>
+      <span class="pill" id="sleepChip">4 of 6 mornings felt light</span>
+    </div>
+    <div class="sleep-grid">
+      <div class="card sleep-card">
+        <p class="eyebrow">Last 6 nights</p>
+        <h3 style="font-size:20px;margin:6px 0">Sleep: <span id="sleepAvg">7.1 h</span> on average</h3>
+        <canvas id="sleepChart" width="520" height="170" aria-label="Sleep hours chart"></canvas>
+        <p class="helper" style="margin-top:8px">Target: 7–8 hours. The dashed line marks 7.5 hours. Gold bars are your nights.</p>
+        <div id="sleepList" style="margin-top:10px"></div>
+      </div>
+      <div class="card sleep-card">
+        <p class="eyebrow">Log this morning</p>
+        <h3 style="font-size:20px;margin:6px 0 14px">How was last night?</h3>
+        <p class="helper">Hours slept</p>
+        <div class="stepper" style="margin:8px 0 18px">
+          <button id="sleepMinus" aria-label="One hour less">−</button>
+          <b id="sleepHours">7.5 h</b>
+          <button id="sleepPlus" aria-label="One hour more">+</button>
+        </div>
+        <p class="helper">How does your stomach feel?</p>
+        <div class="dig-btns" style="margin:8px 0 18px">
+          <button data-dig="3" class="sel">Light</button>
+          <button data-dig="2">Okay</button>
+          <button data-dig="1">Heavy</button>
+        </div>
+        <button class="btn gold" id="sleepSave">Save this morning</button>
+        <p class="helper" id="sleepSaved" style="margin-top:10px">One entry per day — saving again today updates it, never duplicates it.</p>
+        <hr style="border:0;border-top:1px dashed var(--line);margin:20px 0">
+        <p class="eyebrow">What it means</p>
+        <p style="font-size:14.5px;margin-top:6px" id="sleepVerdict">Six nights at 7.1 hours is close to target — one more hour on the short nights would help. Digestion felt light on 4 of 6 mornings, which is a good sign; keep dinner early and warm.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="guides" class="reveal" aria-label="Guides">
+    <div class="sec-head">
+      <div><p class="eyebrow">Plain words, no jargon</p><h2>Six things worth knowing</h2>
+      <p class="helper">The ideas behind everything in this app, in one minute each.</p></div>
+    </div>
+    <div class="guide-grid" id="guideGrid"></div>
+  </section>
+
+  <section class="reveal" aria-label="Note">
+    <div class="band">
+      <img src="ayurkit-flatlay.webp" alt="Ayurvedic ingredients flat-lay — turmeric, cardamom, dried herbs and oil on linen" onerror="this.style.display='none'">
+      <div class="shade"></div>
+      <div class="copy">
+        <h2>Start with one thing, not twelve.</h2>
+        <p>Pick the single step that feels easiest — warm water in the morning, or dinner an hour earlier — and do only that for a week. Ayurveda is a habit, not a shopping list.</p>
