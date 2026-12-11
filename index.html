@@ -203,3 +203,82 @@ footer.site .disc{font-size:12px;color:var(--muted);margin-top:12px;border-top:1
 #coachCard p{font-size:14.5px;color:var(--ink2)}
 #coachCard .row{display:flex;gap:10px;margin-top:18px;justify-content:space-between;align-items:center}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#F7F3EC;padding:12px 20px;border-radius:999px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:all .3s;z-index:180}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media (max-width:860px){
+  .quiz-grid,.wheel-grid,.routine-wrap,.sleep-grid{grid-template-columns:1fr}
+  .remedy-grid,.guide-grid,.food-grid{grid-template-columns:1fr 1fr}
+  .stat-strip{grid-template-columns:repeat(2,1fr)}
+  .quiz-side,.routine-side{position:static}
+  .opts{grid-template-columns:1fr}
+  .timeline::before{left:114px}
+}
+@media (max-width:560px){
+  .remedy-grid,.guide-grid,.food-grid{grid-template-columns:1fr}
+  .hero{min-height:360px}
+}
+@media (prefers-reduced-motion:reduce){
+  .hero img,.band img{animation:none}
+  .reveal{opacity:1;transform:none;transition:none}
+}
+</style>
+</head>
+<body>
+
+<div id="intro" role="button" aria-label="Tap to enter AyurKit" tabindex="0">
+  <svg class="lotus" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+    <path d="M50 78C50 78 20 62 20 40c10 2 18 8 22 16C38 44 42 32 50 26c8 6 12 18 8 30 4-8 12-14 22-16 0 22-30 38-30 38z" fill="#E8B95A"/>
+    <path d="M50 78c0-14 0-26 0-34" stroke="#C05B2E" stroke-width="3" stroke-linecap="round"/>
+    <path d="M30 82h40" stroke="#E8B95A" stroke-width="3" stroke-linecap="round"/>
+  </svg>
+  <h1 aria-label="AyurKit"><span>A</span><span>y</span><span>u</span><span>r</span><span>K</span><span>i</span><span>t</span></h1>
+  <p class="tag">Everyday Ayurveda, made simple.</p>
+  <div id="introBarWrap"><div id="introBar"></div></div>
+  <p class="skip">TAP ANYWHERE TO ENTER</p>
+</div>
+
+<header class="site">
+  <div class="wrap">
+    <div class="brand">
+      <svg viewBox="0 0 100 100" fill="none" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#241812"/><path d="M50 74C50 74 24 60 24 42c9 2 16 7 20 14-3-10 1-20 6-25 5 5 9 15 6 25 4-7 11-12 20-14 0 18-26 32-26 32z" fill="#E8B95A"/></svg>
+      <div><b>AyurKit</b><small>EVERYDAY AYURVEDA</small></div>
+    </div>
+    <nav class="chips" aria-label="Sections">
+      <a href="#quiz">Dosha quiz</a><a href="#routine">Today's routine</a><a href="#remedies">Remedies</a><a href="#sleep">Sleep</a><a href="#guides">Guides</a>
+    </nav>
+    <span class="pill" id="dateChip">Fri, 11 Dec 2026</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero reveal">
+    <img src="ayurkit-hero.webp" alt="Warm morning Ayurvedic ritual — turmeric, tulsi and herbal tea in golden light" onerror="this.style.display='none'">
+    <div class="shade"></div>
+    <div class="copy">
+      <p class="eyebrow" style="color:#E8B95A">5,000 years old. 10 minutes a day.</p>
+      <h1>Slow mornings.<br><em>Steady energy.</em></h1>
+      <p>Find your dosha, follow one simple daily routine, and keep twelve kitchen remedies at hand — no pills, no jargon, no account.</p>
+      <div class="cta-row">
+        <button class="btn gold" id="heroQuizBtn">Find my dosha</button>
+        <button class="btn ghost" id="heroRoutineBtn">See today's routine</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="stat-strip reveal" style="margin-top:16px">
+    <div class="stat"><b id="stQuiz">Vata · 56%</b><span>Your dosha</span></div>
+    <div class="stat"><b id="stRoutine">4 of 10</b><span>Routine today</span></div>
+    <div class="stat"><b id="stSleep">7.1 h</b><span>Avg sleep · 6 days</span></div>
+    <div class="stat"><b>12</b><span>Home remedies</span></div>
+  </div>
+
+  <section class="reveal" aria-label="Season">
+    <div class="season">
+      <div class="moon" aria-hidden="true"><svg width="44" height="44" viewBox="0 0 44 44" fill="none"><path d="M28 4a16 16 0 1 0 12 26A18 18 0 0 1 28 4z" fill="#E8B95A"/></svg></div>
+      <div>
+        <h3>Hemanta — early winter has arrived</h3>
+        <p>December is the season of strong digestion and cold, dry air. Eat warm, cooked food with a little ghee, keep a sesame-oil massage in your mornings, and eat dinner early. Vata rises in this weather — warmth is your friend.</p>
+      </div>
+      <span class="pill">11th World Ayurveda Congress · Bhubaneswar · this week</span>
+    </div>
