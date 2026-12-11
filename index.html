@@ -834,3 +834,68 @@ function runIntro(){
   requestAnimationFrame(tick);
   if(!state.seen){ state.seen=true; save(); setTimeout(showCoach, dur+700); }
   else { setTimeout(function(){ if(!introDone) hideIntro(); }, dur+200); }
+}
+var coachSteps=[
+  {t:"First, find your dosha", x:"Answer nine quick questions. Everything else in the app — the food cards, the remedies, the routine tips — leans on your result."},
+  {t:"Then, follow today's routine", x:"Ten small steps from 5:30 AM to 10 PM. Tap each one when you do it and watch the ring fill. A steadier day beats a perfect one."},
+  {t:"Keep the remedies close", x:"Twelve kitchen remedies with exact measures and cautions. Search by problem — sleep, gas, cold — and star the ones you use."}
+];
+var coachI=0;
+function showCoach(){
+  coachI=0; renderCoach(); $("coach").classList.add("open");
+}
+function renderCoach(){
+  $("coachStep").textContent="Step "+(coachI+1)+" of 3";
+  $("coachTitle").textContent=coachSteps[coachI].t;
+  $("coachText").textContent=coachSteps[coachI].x;
+  $("coachNext").textContent = coachI===2 ? "Start using AyurKit" : "Next";
+}
+function closeCoach(){ $("coach").classList.remove("open"); }
+/* ============ reveal on scroll ============ */
+function initReveal(){
+  var els=document.querySelectorAll(".reveal");
+  if(!("IntersectionObserver" in window)){ els.forEach(function(e){ e.classList.add("in"); }); return; }
+  var ob=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add("in"); ob.unobserve(en.target); } });
+  },{threshold:0.08});
+  els.forEach(function(e){ ob.observe(e); });
+}
+/* ============ init ============ */
+function init(){
+  var d=new Date();
+  $("dateChip").textContent=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][d.getDay()]+", "+d.getDate()+" "+["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][d.getMonth()]+" "+d.getFullYear();
+  renderQuiz(); renderQuizSide(); renderWheel(); renderFood(); renderRoutine(); renderRemedies(); renderSleep(); renderGuides();
+  initReveal();
+  runIntro();
+  try{ document.querySelectorAll('a[href^="#"]').forEach(function(a){ a.addEventListener("click",function(e){ var t=document.querySelector(a.getAttribute("href")); if(t){ e.preventDefault(); scrollToEl(t); } }); }); }catch(e){}
+  $("heroQuizBtn").addEventListener("click",function(){ scrollToEl($("quiz")); });
+  $("heroRoutineBtn").addEventListener("click",function(){ scrollToEl($("routine")); });
+  $("quizRetake").addEventListener("click",function(){
+    state.quiz.answers=[null,null,null,null,null,null,null,null,null]; state.quiz.done=false; save();
+    renderQuiz(); renderQuizSide(); renderWheel(); renderFood();
+    scrollToEl($("quizBox"));
+    toast("Quiz reset — answer all nine again");
+  });
+  $("quizFavBtn").addEventListener("click",function(){ scrollToEl($("balance")); });
+  $("resetRoutineBtn").addEventListener("click",function(){
+    state.routine.done={}; save(); renderRoutine(); toast("Today's routine reset");
+  });
+  $("remedySearch").addEventListener("input",function(e){ remedyQuery=e.target.value.trim().toLowerCase(); renderRemedies(); });
+  document.querySelectorAll(".chip[data-filter]").forEach(function(ch){
+    ch.addEventListener("click",function(){
+      document.querySelectorAll(".chip[data-filter]").forEach(function(c){ c.classList.remove("on"); });
+      ch.classList.add("on"); remedyFilter=ch.getAttribute("data-filter"); renderRemedies();
+    });
+  });
+  $("modalClose").addEventListener("click",closeModal);
+  $("modalDone").addEventListener("click",closeModal);
+  $("modalBack").addEventListener("click",function(e){ if(e.target===$("modalBack")) closeModal(); });
+  $("modalStar").addEventListener("click",function(){
+    if(!currentRemedy) return;
+    var i=state.starred.indexOf(currentRemedy.id);
+    if(i===-1){ state.starred.push(currentRemedy.id); toast(currentRemedy.name+" starred"); }
+    else { state.starred.splice(i,1); toast(currentRemedy.name+" unstarred"); }
+    save(); updateStarBtn(); renderRemedies();
+  });
+  document.addEventListener("keydown",function(e){ if(e.key==="Escape") closeModal(); });
+  $("sleepMinus").addEventListener("click",function(){ state.draftHours=Math.max(3, Math.round((state.draftHours-0.5)*10)/10); $("sleepHours").textContent=state.draftHours+" h"; });
