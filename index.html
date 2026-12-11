@@ -417,3 +417,73 @@ footer.site .disc{font-size:12px;color:var(--muted);margin-top:12px;border-top:1
       <div class="copy">
         <h2>Start with one thing, not twelve.</h2>
         <p>Pick the single step that feels easiest — warm water in the morning, or dinner an hour earlier — and do only that for a week. Ayurveda is a habit, not a shopping list.</p>
+</div>
+    </div>
+  </section>
+
+  <section class="reveal" aria-label="Settings">
+    <div class="card settings">
+      <div>
+        <p class="eyebrow">Your data, your device</p>
+        <h3 style="font-size:20px;margin-top:4px">Keep it, copy it, or clear it</h3>
+        <p class="helper">Everything lives in this browser only. Copy a summary to keep elsewhere, or wipe it clean.</p>
+      </div>
+      <div class="row">
+        <button class="btn sm" id="copySummary">Copy my summary</button>
+        <button class="btn ghost sm" id="removeSamples">Remove sample data</button>
+        <button class="btn ghost sm" id="eraseAll">Erase everything</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site"><div class="wrap">
+  <p><b style="font-family:Fraunces,serif;font-size:16px">AyurKit</b> — Everyday Ayurveda, made simple. Built as a single file; no account, no server, no sync.</p>
+  <p class="disc">Ayurveda is a traditional system of wellness. Nothing here is medical advice, a diagnosis, or a treatment. Home remedies are for everyday, minor complaints only. If you are ill, pregnant, on medication, or a symptom persists, see a qualified doctor or Ayurvedic practitioner. Stop any remedy that makes you feel worse.</p>
+  <p class="disc">Sources for the seasonal note: the 11th World Ayurveda Congress opened in Bhubaneswar this week (11 Dec 2026). Dosha and dinacharya guidance follows classical Ayurvedic texts as summarised in plain language.</p>
+</div></footer>
+
+<div class="modal-back" id="modalBack" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <button class="x" id="modalClose" aria-label="Close">×</button>
+    <p class="eyebrow" id="modalEyebrow">Remedy</p>
+    <h3 id="modalTitle"></h3>
+    <div class="tags" id="modalTags" style="display:flex;gap:6px;flex-wrap:wrap"></div>
+    <p id="modalHelps" style="margin-top:10px;font-size:14.5px"></p>
+    <ol id="modalSteps"></ol>
+    <div class="caution" id="modalCaution"></div>
+    <div style="display:flex;gap:10px;margin-top:18px">
+      <button class="btn gold sm" id="modalStar">Star this remedy</button>
+      <button class="btn ghost sm" id="modalDone">Close</button>
+    </div>
+  </div>
+</div>
+
+<div id="coach" role="dialog" aria-modal="true" aria-labelledby="coachTitle">
+  <div id="coachCard">
+    <p class="eyebrow" id="coachStep">Step 1 of 3</p>
+    <h3 id="coachTitle">First, find your dosha</h3>
+    <p id="coachText">Answer nine quick questions. Everything else in the app — the food cards, the remedies, the routine tips — leans on your result.</p>
+    <div class="row">
+      <button class="btn ghost sm" id="coachSkip">Skip the tour</button>
+      <button class="btn gold sm" id="coachNext">Next</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" role="status"></div>
+
+<script>
+"use strict";
+/* ============ data ============ */
+var DOSHAS = {
+  Vata: {el:"air + space", color:"#8A6D3B", tagline:"the quick one",
+    desc:"Light, quick and creative. When Vata is out of balance: worry, dry skin, restless sleep and gas. Warmth, oil and routine bring it back.",
+    favour:["Warm soups and stews","Rice and cooked root vegetables","Ghee and warm milk","Cooked, oily, grounding meals"],
+    avoid:["Raw salads and cold food","Cold drinks and ice","Dry crackers and skipping meals","Eating on the run"]},
+  Pitta: {el:"fire + water", color:"#C05B2E", tagline:"the sharp one",
+    desc:"Sharp, driven and warm. When Pitta is out of balance: acidity, skin flare-ups and irritability. Cooling food and calm evenings bring it back.",
+    favour:["Cooling foods — cucumber, coconut water","Sweet fruit and leafy greens","Mild spices, plenty of water","Regular meals, never skipped"],
+    avoid:["Very spicy and fried food","Sour pickles and excess salt","Alcohol and too much coffee","Working through lunch"]},
+  Kapha: {el:"earth + water", color:"#7A6A4F", tagline:"the steady one",
+    desc:"Steady, calm and strong. When Kapha is out of balance: heaviness, congestion and sluggish mornings. Light food, spice and movement bring it back.",
