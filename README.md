@@ -37,3 +37,4 @@ Single self-contained `index.html` (no backend, no build step). Photos are AI-ge
 
 - 73/73 headless jsdom assertions pass; `node --check` clean; zero uncaught JS errors.
 - 2 real bugs found & fixed pre-publish: a `dominant()` helper lost in an edit (broke every render after the quiz), and a scroll fallback that re-threw in jsdom — replaced with a guarded scroll helper.
+Verified live: https://abhiramunni.github.io/ayurkit/ renders (intro, hero, Vata result, routine 4 of 10, both photos).
