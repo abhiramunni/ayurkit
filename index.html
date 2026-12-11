@@ -487,3 +487,34 @@ var DOSHAS = {
     avoid:["Very spicy and fried food","Sour pickles and excess salt","Alcohol and too much coffee","Working through lunch"]},
   Kapha: {el:"earth + water", color:"#7A6A4F", tagline:"the steady one",
     desc:"Steady, calm and strong. When Kapha is out of balance: heaviness, congestion and sluggish mornings. Light food, spice and movement bring it back.",
+favour:["Light, warm, spicy food","Ginger, pepper and millets","Honey in warm water","An early, active start"],
+    avoid:["Heavy dairy and sweets","Fried food and late-night eating","Long afternoon naps","Cold, heavy breakfasts"]}
+};
+var QUIZ = [
+  {q:"Your build is closest to…", o:[["Light and slim — hard to gain weight","Vata"],["Medium, athletic","Pitta"],["Solid — gains weight easily","Kapha"]]},
+  {q:"Your skin tends to be…", o:[["Dry, thin, cool to touch","Vata"],["Sensitive, warm, a little reddish","Pitta"],["Smooth, cool, a touch oily","Kapha"]]},
+  {q:"When you are hungry, you feel…", o:[["Irregular — sometimes you forget to eat","Vata"],["Sharp hunger — you get hangry","Pitta"],["Steady — you can wait for a meal","Kapha"]]},
+  {q:"Your sleep is usually…", o:[["Light — you wake easily","Vata"],["Sound, but on the short side","Pitta"],["Deep and long","Kapha"]]},
+  {q:"Under stress you become…", o:[["Anxious and restless","Vata"],["Irritable and intense","Pitta"],["Quiet and withdrawn","Kapha"]]},
+  {q:"Your energy through the day…", o:[["Comes in bursts, then crashes","Vata"],["Stays steady and driven","Pitta"],["Starts slow, then lasts","Kapha"]]},
+  {q:"Your hands and feet feel…", o:[["Often cold","Vata"],["Often warm","Pitta"],["Cool and steady","Kapha"]]},
+  {q:"Your digestion is…", o:[["Gassy and irregular","Vata"],["Fast — sometimes acidic","Pitta"],["Slow and heavy","Kapha"]]},
+  {q:"In cold, dry weather you…", o:[["Feel worse — stiff and dry","Vata"],["Feel fine — you like cool air","Pitta"],["Feel heavy and sluggish","Kapha"]]}
+];
+var ROUTINE = [
+  {t:"5:30 AM", h:"Wake before sunrise", p:"Rise with the light, not the snooze button. Splash cool water on your face."},
+  {t:"6:00 AM", h:"Scrape your tongue", p:"A copper scraper, 7 gentle strokes, front to back. Rinse and spit."},
+  {t:"6:10 AM", h:"Warm water, first thing", p:"One glass of plain warm water — lemon is optional. Wake the digestion slowly."},
+  {t:"6:20 AM", h:"Oil pulling", p:"One teaspoon of sesame or coconut oil. Swish for 5 minutes, spit, rinse."},
+  {t:"6:30 AM", h:"Abhyanga — oil massage", p:"Warm sesame oil, head to toe, 10 minutes. Leave it on while you move."},
+  {t:"7:00 AM", h:"Move and breathe", p:"15 minutes of gentle yoga, then 5 minutes of slow breathing. Nothing fancy."},
+  {t:"8:00 AM", h:"Warm breakfast", p:"Cooked and warm, with a little ghee. A cold breakfast is a cold start."},
+  {t:"1:00 PM", h:"Lunch is the main meal", p:"Eat your biggest meal at midday, when digestion is strongest. Sit down for it."},
+  {t:"6:00 PM", h:"Evening walk", p:"20 minutes after dinner. No screens, no calls — just the walk."},
+  {t:"10:00 PM", h:"Lights out by 10", p:"Same time every night. A regular sleep time is the cheapest medicine there is."}
+];
+var REMEDIES = [
+  {id:"r1", name:"Golden milk", helps:"Sleep, stiff joints, a cold coming on", d:["Vata","Kapha"], steps:["Warm one cup of milk (dairy or oat).","Stir in ½ tsp turmeric and a pinch of black pepper.","Add ½ tsp ghee, sip warm, 30 minutes before bed."], caution:"Skip the pepper if you have acidity. Diabetics: leave out any sugar or honey."},
+  {id:"r2", name:"Ginger tea", helps:"Sluggish digestion, nausea, a chill", d:["Vata","Kapha"], steps:["Boil 2–3 thin slices of fresh ginger in a cup of water for 5 minutes.","Strain, add a little honey once it is drinkable-warm.","Sip slowly after meals, not on an empty stomach."], caution:"Go easy if you have acidity or mouth ulcers — ginger is heating."},
+  {id:"r3", name:"Ajwain water", helps:"Gas, bloating, heaviness after a big meal", d:["Vata"], steps:["Boil 1 tsp ajwain (carom seeds) in a cup of water for 5 minutes.","Strain and sip warm.","One cup after a heavy meal is enough."], caution:"Not for daily use over weeks — it is strong. Avoid in pregnancy."},
+  {id:"r4", name:"Tulsi tea", helps:"Low immunity, stress, a scratchy throat", d:["Vata","Pitta","Kapha"], steps:["Steep 8–10 fresh tulsi leaves in hot water for 5 minutes.","Add honey once warm, not while boiling.","One or two cups a day, morning or evening."], caution:"Tulsi can thin the blood slightly — mention it to your doctor if you take blood thinners."},
